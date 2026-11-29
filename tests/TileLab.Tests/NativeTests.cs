@@ -11,6 +11,18 @@ public sealed class NativeTests : IDisposable
     readonly DirectoryInfo dir = Directory.CreateTempSubdirectory("TileLab-native-");
     string Home => Path.Combine(dir.FullName, "local");
     string FileName => Path.Combine(dir.FullName, "Zona á.tlproj");
+    [Fact]
+    public async Task CrashDraftIsDiscoverableOnlyWhenOwnerIsGone()
+    {
+        using (var s = new NativeProject(Home))
+        {
+            await s.Checkpoint(Project.Empty);
+            Assert.Empty(NativeProject.InterruptedDrafts(Home));
+        }
+        var draft = Assert.Single(NativeProject.InterruptedDrafts(Home));
+        using var recovered = await NativeProject.Open(draft, storage: Home);
+        Assert.Empty(recovered.Data.Assets);
+    }
     public void Dispose() => dir.Delete(true);
     [Theory]
     [InlineData("Zona á")]

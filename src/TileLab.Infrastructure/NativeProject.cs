@@ -128,5 +128,21 @@ public sealed class NativeProject : IDisposable
         var dir = Path.Combine(storage ?? Home, "recovery", id?.ToString("N") ?? "");
         return Directory.Exists(dir) ? Directory.GetFiles(dir, "*.tlproj", SearchOption.AllDirectories).OrderByDescending(File.GetLastWriteTimeUtc) : [];
     }
+    public static IEnumerable<string> InterruptedDrafts(string? storage = null)
+    {
+        var root = storage ?? Home;
+        foreach (var item in Recovery(storage: root))
+        {
+            var stem = Path.GetFileNameWithoutExtension(item);
+            if (!stem.StartsWith("draft-", StringComparison.Ordinal) || !Guid.TryParseExact(stem[6..], "N", out _)) continue;
+            var leasePath = Path.Combine(root, "sessions", stem[6..], "active");
+            if (File.Exists(leasePath))
+            {
+                try { using var inactive = File.Open(leasePath, FileMode.Open, FileAccess.Read, FileShare.None); }
+                catch (IOException) { continue; }
+            }
+            yield return item;
+        }
+    }
     public void Dispose() { lease.Dispose(); if (Directory.Exists(Workspace)) Directory.Delete(Workspace, true); }
 }

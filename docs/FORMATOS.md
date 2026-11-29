@@ -8,13 +8,13 @@ JSON UTF-8, números finitos, discriminador format y entero schemaVersion. Proye
 {
   "format": "tilelab.project",
   "schemaVersion": 1,
-  "assets": [{"id":"hero/idle","path":"art/idle.png","group":"actors","pivot":[8,15]}],
+  "assets": [{"id":"hero/idle","path":"assets/E259D38BA6029DCC91882D1283E1D10B90073820CA95248B27AED649EE0B019B.png","sha256":"E259D38BA6029DCC91882D1283E1D10B90073820CA95248B27AED649EE0B019B","width":32,"height":32,"importKey":"art/idle.png","group":"actors","pivot":[8,15]}],
   "profiles": {"android":{"maxSize":[1024,1024],"powerOfTwo":true,"padding":2,"extrude":1,"trim":true,"rotate":false}},
   "animations": [{"id":"idle","frames":[{"region":"hero/idle","durationMs":120}]}]
 }
 ```
 
-Extensión .tilelab.json. TL1 añade campos opcionales de recurso category, width, height, sha256, sourceRect, offset e importKey. El último identifica la procedencia lógica al refrescar copias externas. El objeto filters contiene include y exclude como listas de patrones. Las pruebas leen ambos ejemplos directamente de este documento. Los valores de perfil del ejemplo son decisiones del proyecto. Persistir el ID al primer alta, derivado de ruta relativa normalizada con barras / y Unicode NFC o asignado explícitamente. Una revinculación conserva el ID. Rechazar colisiones tras normalizar y rutas incompatibles por diferencias de mayúsculas entre plataformas. Guardar selecciones de subregión como rectángulo fuente y dar a cada celda un ID persistente. Asociados opcionales por asset en channels (nombre → ruta). Los perfiles guardan también versión de algoritmo, grupos, filtros y opciones de conversión cuando se aparten de los valores por defecto de la versión.
+El contenedor nativo tiene extensión .tlproj; .tilelab.json identifica el proyecto heredado. TL1 añade campos opcionales de recurso category, width, height, sha256, sourceRect, offset e importKey. El último identifica la procedencia lógica al refrescar copias externas. El objeto filters contiene include y exclude como listas de patrones. Las pruebas leen ambos ejemplos directamente de este documento. Los valores de perfil del ejemplo son decisiones del proyecto. Persistir el ID al primer alta, derivado de ruta relativa normalizada con barras / y Unicode NFC o asignado explícitamente. Una revinculación conserva el ID. Rechazar colisiones tras normalizar y rutas incompatibles por diferencias de mayúsculas entre plataformas. Guardar selecciones de subregión como rectángulo fuente y dar a cada celda un ID persistente. Asociados opcionales por asset en channels (nombre → ruta). Los perfiles guardan también versión de algoritmo, grupos, filtros y opciones de conversión cuando se aparten de los valores por defecto de la versión.
 
 Resolver rutas dentro de raíces autorizadas tras normalización, incluida la resolución de enlaces. Una entrada externa se incorpora mediante copia consentida o revinculación explícita. Guardar con temporal hermano, vaciado y reemplazo en el mismo volumen, conservando copia anterior. Distinguir la copia de recuperación del guardado confirmado.
 

@@ -8,6 +8,18 @@ namespace TileLab.App;
 
 public sealed partial class MainWindow
 {
+    internal bool IsBusy => operation != null;
+    internal async Task OfferRecovery()
+    {
+        try
+        {
+            if (NativeProject.InterruptedDrafts().Any() &&
+                await Ask(T("Sesión interrumpida", "Interrupted session"),
+                    new TextBlock { Text = T("Hay cambios recuperables. ¿Quieres revisar las copias?", "Recoverable changes are available. Review copies?") },
+                    T("Revisar", "Review"), T("Más tarde", "Later")) == 0) await ChooseSaved(true);
+        }
+        catch (Exception ex) { StatusError(ex.Message); }
+    }
     internal void StatusError(string message) => status.Text = message;
     private NativeProject? session;
     private int retention = 3;
@@ -41,6 +53,10 @@ public sealed partial class MainWindow
     private void Adopt(NativeProject next)
     {
         session?.ClearDraft(); session?.Dispose(); session = next; path = next.FileName; project = next.Data; dirty = false; Refresh();
+        Remember();
+    }
+    private void Remember()
+    {
         if (path != null)
         {
             Directory.CreateDirectory(NativeProject.Home);
@@ -64,7 +80,7 @@ public sealed partial class MainWindow
     {
         if (session == null || await Destination(Path.GetFileNameWithoutExtension(path) ?? "Proyecto") is not { } dest) return;
         await Run(t => session.Save(dest.Path, project, StringComparer.OrdinalIgnoreCase.Equals(path, dest.Path) ? session.Revision : dest.Revision, t, retention));
-        path = dest.Path; dirty = false; Refresh();
+        path = dest.Path; dirty = false; Refresh(); Remember();
     }
     private async Task Open()
     {
