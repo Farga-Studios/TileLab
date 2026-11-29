@@ -7,7 +7,7 @@ Jornadas efectivas de una persona con familiaridad en C# y MonoGame, incluyendo 
 | [x] TL0 | Encargo y tres repositorios | Arquitectura, contratos, plan e índice | Comprobar archivos, enlaces y ejemplos JSON. Manu decide el inicio de TL1. | 2–4 |
 | [x] TL1 | TL0 aprobado | Catálogo, formatos de proyecto, importadores básicos y SpriteLab, códec | Abrir/guardar/revincular, colisiones, límites, archivos corruptos y recuperación. Los originales conservan sus hashes. | 8–14 |
 | [~] TL1.1 | TL1 | Proyecto portable, migración y recuperación | Regresión y medición en Windows. Aceptación manual pendiente. | Medido en el informe |
-| [?] TL2 | TL1 | MaxRects, grupos y multipágina | Permutar entradas, comprobar márgenes, solapes y límites con semillas fijas. Mismo plan en cada reconstrucción. | 6–10 |
+| [~] TL2 | TL1.1 | MaxRects, grupos y multipágina | Permutar entradas, comprobar márgenes, solapes y límites con semillas fijas. Mismo plan en cada reconstrucción. | 6–10 |
 | [?] TL3 | TL2 | Escritorio de atlas, arrastrar y soltar, edición y previsualización | Probar comandos, cancelación y estado pendiente. Revisión manual ES/EN, DPI y teclado. | 10–16 |
 | [?] TL4 | TL2–3 | Trim, extrusión, deduplicación, asociados y estudio incremental | Reconstrucción píxel a píxel y sincronía por canal. Mantener caché solo con equivalencia y mejora medida. | 8–14 |
 | [?] TL5 | TL4 | Exportador transaccional, Contracts y runtime Windows/Android | Fallos inyectados, lector de muestras, pivote y alfa con render de referencia en ambos destinos. | 10–18 |
