@@ -36,3 +36,7 @@ dotnet test tests/TileLab.Tests -c Release --filter "FullyQualifiedName~Contract
 Verificación local en Windows con SDK 10.0.404: compilación Release sin errores ni advertencias, 21 pruebas superadas y ninguna omitida. DesktopTests comprueba en Avalonia headless que la ventana abre y contiene el menú y el catálogo. PngTests cubre paleta, escala de grises, 16 bits, entrelazado y tamaño expandido anómalo. La revisión visual de Windows a distintos DPI sigue pendiente. El ejecutable y la ventana usan el ICO oficial. La barra, Acerca de y el README usan los PNG del propietario. Los dos SVG editables y el PNG de GitHub se conservan en docs/brand.
 
 La CI ejecuta restauración, compilación y pruebas en windows-latest. ContractTests lee los ejemplos del documento de formatos directamente. El ejemplo de atlas se verifica mediante un lector de prueba, sin implementar empaquetado ni runtime. La validez de v1 se refiere al catálogo y a esos ejemplos; la compatibilidad gráfica del lector de atlas queda para TL5.
+
+## Cierre confirmado por el propietario
+
+T01 interfaz 12/12, T02 proyectos SpriteLab 3/3, T03 exportaciones SpriteLab 3/3, T04 SEALSWORN 4/4, T05 catálogo 3/3, T06 preferencias 5/5, T07 recuperación 3/3 y T08 errores/cancelación 4/4. Aceptación definitiva de TL1: 37/37 manuales y 21/21 automatizadas. Release y CI verdes, sin incidencias funcionales. El cambio posterior de persistencia requiere aceptación propia.
