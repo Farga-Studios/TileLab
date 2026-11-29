@@ -8,10 +8,13 @@ namespace TileLab.Lab;
 
 internal static class PackingBench
 {
-    internal static async Task Inspect(string file, int size, FitHeuristic heuristic)
+    internal static async Task Inspect(string file, string profileOrSize, FitHeuristic heuristic)
     {
         using var session = await Load(file);
-        var plan = new MaxRects().Pack(session.Data, new(Width: size, Height: size, Heuristic: heuristic));
+        var options = int.TryParse(profileOrSize, out int size)
+    ? new PackOptions(Width: size, Height: size, Heuristic: heuristic)
+    : PackOptions.FromProfile(session.Data, profileOrSize) with { Heuristic = heuristic };
+        var plan = new MaxRects().Pack(session.Data, options);
         Console.WriteLine(JsonSerializer.Serialize(new
         {
             plan.Valid,

@@ -5,6 +5,14 @@ namespace TileLab.Tests;
 
 public class MaxRectsTests
 {
+    [Fact]
+    public void NamedPlatformProfileAppliesRectangularLimits()
+    {
+        var project = Project.Empty with { Profiles = new() { { "android", new([64, 32], true, 2, 1, false, false) } } };
+        var options = PackOptions.FromProfile(project, "android");
+        Assert.Equal((64, 32, "android"), (options.Width, options.Height, options.Platform));
+        Assert.Throws<InvalidDataException>(() => PackOptions.FromProfile(project, "absent"));
+    }
     static Asset A(string id, int w, int h) => new(id, id + ".png", Width: w, Height: h, Pivot: [-1, 3], Offset: [2, 1]);
     static AtlasPlan Pack(Asset[] assets, PackOptions? config = null) => new MaxRects().Pack(Project.Empty with { Assets = assets }, config ?? new(64, 64));
     [Fact]

@@ -8,6 +8,14 @@ public sealed record PackOptions(int Width = 1024, int Height = 1024, int Paddin
     SheetSelection Sheets = SheetSelection.PreferRegions, bool ByGroup = false, bool ByCategory = false,
     IReadOnlyDictionary<string, string>? Together = null, string Platform = "generic")
 {
+    public static PackOptions FromProfile(Project project, string platform)
+    {
+        if (project.Profiles?.TryGetValue(platform, out var p) != true || p is null || p.MaxSize.Length != 2)
+            throw new InvalidDataException("Perfil de plataforma ausente o inválido: " + platform);
+        var options = new PackOptions(p.MaxSize[0], p.MaxSize[1], p.Padding, p.Extrude, PowerOfTwo: p.PowerOfTwo, Rotate: p.Rotate, Platform: platform);
+        options.Check();
+        return options;
+    }
     internal void Check()
     {
         static bool Power(int value) => (value & (value - 1)) == 0;
