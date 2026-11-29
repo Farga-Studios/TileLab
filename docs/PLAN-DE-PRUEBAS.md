@@ -24,3 +24,4 @@ Desde TL1, ejecutar `dotnet build TileLab.slnx -c Release` y `dotnet test TileLa
 6. Comparar diferencias pareadas por escena/dispositivo y su dispersión. Propuesta previa para plantear una integración Android: equivalencia visual, caída de p95 de al menos 10 % en la escena objetivo, sin regresión de p99 superior al 5 % y dentro de los presupuestos de memoria/carga acordados antes de la ejecución. Si la mejora cabe dentro de la variabilidad, ampliar repeticiones y declarar incertidumbre. Entregar datos crudos, configuración, capturas y comando de reproducción. Una reducción de draws por sí sola es insuficiente para aprobar cambios en el juego.
 
 TL1.1 añade NativeTests y PendingChangesTests para portabilidad, integridad, migración, guardado concurrente e interrupciones. [Prueba manual](ACEPTACION-TL1-1.md).
+TL2 incorpora MaxRectsTests, los corpus sintéticos y el diagnóstico sobre copias de proyectos reales. [Aceptación del motor](ACEPTACION-TL2.md).
