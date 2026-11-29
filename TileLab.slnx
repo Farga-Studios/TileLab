@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/TileLab.Core/TileLab.Core.csproj" />
+  <Project Path="src/TileLab.Infrastructure/TileLab.Infrastructure.csproj" />
+  <Project Path="src/TileLab.App/TileLab.App.csproj" />
+  <Project Path="tests/TileLab.Tests/TileLab.Tests.csproj" />
+  <Project Path="tools/CodecBench/CodecBench.csproj" />
+</Solution>

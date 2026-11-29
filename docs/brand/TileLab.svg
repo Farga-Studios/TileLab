@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>TileLab — Farga Studios</title><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="#176742"/><stop offset=".5" stop-color="#073e30"/><stop offset="1" stop-color="#032820"/></linearGradient>
+<linearGradient id="border" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b3f8bc"/><stop offset="1" stop-color="#36c77f"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5ffba"/><stop offset="1" stop-color="#91ec96"/></linearGradient>
+<linearGradient id="mid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6cec99"/><stop offset="1" stop-color="#22b96f"/></linearGradient>
+<linearGradient id="bottom" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#32d7ab"/><stop offset="1" stop-color="#079675"/></linearGradient>
+<path id="tile" d="M 485 194 Q 512 175 539 194 L 764 350 Q 790 368 790 394 Q 790 420 764 438 L 539 594 Q 512 613 485 594 L 260 438 Q 234 420 234 394 Q 234 368 260 350 Z"/>
+</defs>
+<g id="background"><rect x="40" y="40" width="944" height="944" rx="230" fill="url(#bg)" stroke="url(#border)" stroke-width="28"/><rect x="63" y="63" width="898" height="898" rx="207" fill="none" stroke="#9bf5ad" stroke-opacity=".24" stroke-width="8"/></g>
+<g id="layers" stroke-linejoin="round">
+<use href="#tile" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tile" transform="translate(0 236)" fill="url(#bottom)" stroke="#36d5a8" stroke-width="12"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tile" transform="translate(0 132)" fill="#032e25" opacity=".32" stroke="#032e25" stroke-width="20"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tile" transform="translate(0 118)" fill="url(#mid)" stroke="#6aeaa0" stroke-width="12"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tile" transform="translate(0 14)" fill="#032e25" opacity=".36" stroke="#032e25" stroke-width="20"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tile" fill="url(#top)" stroke="#ddffc7" stroke-width="12"/>
+</g></svg>

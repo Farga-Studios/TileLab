@@ -1,6 +1,6 @@
 # Registro de decisiones de TL0
 
-Estado de las propuestas: listas para revisión de Manu. Su aprobación autoriza fijar la base de TL1 cuando Manu dé comienzo a esa fase.
+Manu aprobó la arquitectura TL0 y autorizó TL1. Los ejemplos v1 están vinculados a pruebas de compatibilidad. TL1 selecciona StbImageSharp para importación según la [comparativa medida](COMPARATIVA-CODECS.md). Los ADR siguientes registran las propuestas originales.
 
 | Decisión | Propuesta y motivo | Alternativa o condición de revisión |
 |---|---|---|
@@ -27,4 +27,4 @@ Comparar SkiaSharp y una alternativa administrada admisible con el mismo corpus 
 
 ### Aprobaciones pendientes
 
-Manu debe decidir si adopta la estructura y contratos v1, el orden atlas → medición → tilesets/mapas y el presupuesto de TL1. En TL1 deberá cerrar los límites de recursos y el códec tras la prueba comparativa. Antes de TL7 acordará tablet, escena representativa, presupuestos de memoria/carga y umbrales de aceptación. El logo y verde final requieren revisión visual. La publicación, el NuGet del runtime y la integración con SEALSWORN son decisiones posteriores independientes.
+La estructura y el orden atlas → medición → tilesets/mapas fueron aprobados al iniciar TL1. El catálogo acepta hasta 65 536 recursos, PNG de hasta 8192 píxeles por eje, 16 777 216 píxeles y 64 MiB comprimidos por archivo. El documento de proyecto admite 16 MiB. El códec elegido para TL1 es StbImageSharp. Antes de TL7 acordará tablet, escena representativa, presupuestos de memoria/carga y umbrales de aceptación. El logo y verde final requieren revisión visual. La publicación, el NuGet del runtime y la integración con SEALSWORN son decisiones posteriores independientes.
