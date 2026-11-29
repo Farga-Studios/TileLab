@@ -1,0 +1,5 @@
+# ADR TL1.1 · Proyecto portable
+
+ZIP estándar con dos documentos UTF-8, manifest.json y project.json. El primero identifica el formato tilelab.project.zip, versión del contenedor y del esquema, UUID, nombre y versión del escritor. El segundo conserva el contrato lógico v1. Las imágenes se guardan una vez en assets/SHA256.png. El espacio extensions del proyecto conserva configuraciones futuras. Nuevas familias de entradas requieren una versión reconocida. El exportador conserva su contrato independiente.
+
+La sesión de edición usa un directorio privado por instancia. La apertura valida todas las referencias antes de entregar la sesión. La lectura y el guardado recorren los recursos secuencialmente. La primera estrategia a medir es almacenar los PNG sin compresión adicional y comprimir los dos JSON. El reemplazo ocurre después de validar el archivo hermano temporal y comprobar la revisión del destino. Las copias de recuperación se identifican por UUID aunque el proyecto cambie de carpeta o nombre.

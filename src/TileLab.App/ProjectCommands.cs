@@ -11,32 +11,12 @@ public sealed partial class MainWindow
 {
     private async Task<bool> CanLeave()
     {
-        if (!dirty) return true;
-        var choice = await Ask(T("Cambios pendientes", "Unsaved changes"), new TextBlock { Text = T("¿Guardar el proyecto?", "Save the project?") },
-            T("Guardar", "Save"), T("Descartar", "Discard"), T("Cancelar", "Cancel"));
-        if (choice == 0) { try { await Save(); } catch (Exception e) { status.Text = e.Message; return false; } }
-        return choice == 0 || choice == 1;
-    }
-    private async Task New()
-    {
-        if (!await CanLeave()) return;
-        var file = await StorageProvider.SaveFilePickerAsync(new() { Title = T("Nuevo proyecto", "New project"), SuggestedFileName = "project.tilelab.json", DefaultExtension = "tilelab.json" });
-        if (file?.TryGetLocalPath() is not string target) return;
-        var rev = await ProjectStore.Save(target, Project.Empty, null);
-        path = target; project = Project.Empty; revision = rev; dirty = false; Refresh();
-    }
-    private async Task Open()
-    {
-        if (!await CanLeave()) return;
-        var files = await StorageProvider.OpenFilePickerAsync(new() { FileTypeFilter = [new("TileLab") { Patterns = ["*.tilelab.json"] }] });
-        if (files.FirstOrDefault()?.TryGetLocalPath() is not string target) return;
-        var snap = await ProjectStore.Open(target);
-        path = target; project = snap.Project; revision = snap.Revision; dirty = false; Refresh(); await Check();
-    }
-    private async Task Save()
-    {
-        if (path == null) return;
-        revision = await ProjectStore.Save(path, project, revision); dirty = false; Refresh();
+        try
+        {
+            return await PendingChanges.Resolve(dirty, () => Ask(T("Cambios pendientes", "Unsaved changes"),
+                new TextBlock { Text = T("¿Guardar el proyecto?", "Save the project?") }, T("Guardar", "Save"), T("Descartar", "Discard"), T("Cancelar", "Cancel")), Save);
+        }
+        catch (Exception ex) { status.Text = ex.Message; return false; }
     }
     private async Task Run(Func<CancellationToken, Task> work)
     {
@@ -53,8 +33,8 @@ public sealed partial class MainWindow
         await Run(async token =>
         {
             var next = project;
-            foreach (var source in paths.OfType<string>()) next = await Task.Run(() => new Catalog(path).Import(next, source, "sprite", "default", token), token);
-            project = next; dirty = true; Refresh();
+            foreach (var source in paths.OfType<string>()) next = await Task.Run(() => new Catalog(WorkspaceFile).Import(next, source, "sprite", "default", token), token);
+            await Modified(next, token);
         });
     }
     private async Task ImportSprite()
@@ -62,14 +42,14 @@ public sealed partial class MainWindow
         if (path == null) throw new InvalidOperationException(T("Abre un proyecto.", "Open a project."));
         var files = await StorageProvider.OpenFilePickerAsync(new() { FileTypeFilter = [new("SpriteLab") { Patterns = ["sprites.json", "project.spritelab.json"] }] });
         if (files.FirstOrDefault()?.TryGetLocalPath() is not string source) return;
-        await Run(async token => { project = await Task.Run(() => SpriteImport.Read(project, path, source, token), token); dirty = true; Refresh(); });
+        await Run(async token => { await Modified(await Task.Run(() => SpriteImport.Read(project, WorkspaceFile, source, token), token), token); });
     }
     private async Task Check()
     {
         if (path == null) return;
         await Run(async token =>
         {
-            var issues = await Task.Run(() => new Catalog(path).Diagnose(project, token), token);
+            var issues = await Task.Run(() => new Catalog(WorkspaceFile).Diagnose(project, token), token);
             status.Text = issues.Length == 0 ? T("Fuentes verificadas.", "Sources verified.") : string.Join("\n", issues.Take(3));
         });
     }
@@ -87,21 +67,22 @@ public sealed partial class MainWindow
         if (await Ask(T("Propiedades", "Properties"), panel, T("Guardar", "Save"), T("Cancelar", "Cancel")) != 0) return;
         static string[] Patterns(TextBox box) => (box.Text ?? "").Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
         var next = project with { Filters = new(Patterns(include), Patterns(exclude)), Assets = project.Assets.Select(a => a == asset ? a with { Group = group.Text ?? "", Category = category.Text ?? "" } : a).ToArray() };
-        next.Validate(); project = next; dirty = true; Refresh();
+        await Run(t => Modified(next, t));
     }
     private async Task Preferences()
     {
+        var copies = new NumericUpDown { Minimum = 1, Maximum = 50, Value = retention };
         var language = new ComboBox { ItemsSource = new[] { "Español", "English" }, SelectedIndex = english ? 1 : 0 };
         var theme = new ComboBox { ItemsSource = new[] { T("Claro", "Light"), T("Oscuro", "Dark") }, SelectedIndex = dark ? 1 : 0 };
         var panel = new StackPanel
         {
             Spacing = 8,
             Children ={new TextBlock{Text=T("General · Idioma","General · Language")},language,
-            new TextBlock{Text=T("Apariencia · Tema","Appearance · Theme")},theme}
+            new TextBlock{Text=T("Apariencia · Tema","Appearance · Theme")},theme,new TextBlock{Text=T("Copias conservadas","Backups to keep")},copies}
         };
         if (await Ask(T("Preferencias", "Preferences"), panel, T("Cancelar", "Cancel"), T("Guardar", "Save")) != 1) return;
         Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
-        File.WriteAllLines(SettingsPath, [language.SelectedIndex == 1 ? "en" : "es", theme.SelectedIndex == 1 ? "dark" : "light"]);
+        retention = (int)(copies.Value ?? 3); File.WriteAllLines(SettingsPath, [language.SelectedIndex == 1 ? "en" : "es", theme.SelectedIndex == 1 ? "dark" : "light", retention.ToString()]);
         english = language.SelectedIndex == 1; dark = theme.SelectedIndex == 1; Rebuild();
     }
     private async Task About()

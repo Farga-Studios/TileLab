@@ -15,7 +15,7 @@ namespace TileLab.App;
 public sealed partial class MainWindow : Window
 {
     private Project project = Project.Empty;
-    private string? path, revision;
+    private string? path;
     private bool dirty, allowClose;
     private CancellationTokenSource? operation;
     private readonly ListBox list = new();
@@ -40,13 +40,13 @@ public sealed partial class MainWindow : Window
         Title = "TileLab"; Width = 980; Height = 640; MinWidth = 680; MinHeight = 400;
         using (var stream = AssetLoader.Open(new Uri("avares://TileLab.App/Assets/TileLab.ico")))
             Icon = new WindowIcon(stream);
-        Closed += (_, _) => titleIcon.Dispose();
+        Closed += (_, _) => { titleIcon.Dispose(); session?.ClearDraft(); session?.Dispose(); };
         ExtendClientAreaToDecorationsHint = true;
         ExtendClientAreaTitleBarHeightHint = 36;
         ExtendClientAreaChromeHints = ExtendClientAreaChromeHints.NoChrome;
         DragDrop.SetAllowDrop(list, true);
         list.AddHandler(DragDrop.DropEvent, DropFiles);
-        try { if (File.Exists(SettingsPath)) { var values = File.ReadAllLines(SettingsPath); english = values.Contains("en"); dark = values.Contains("dark"); } }
+        try { if (File.Exists(SettingsPath)) { var values = File.ReadAllLines(SettingsPath); english = values.Contains("en"); dark = values.Contains("dark"); if (values.Length > 2 && int.TryParse(values[2], out var keep)) retention = Math.Clamp(keep, 1, 50); } }
         catch (IOException) { }
         list.SelectionChanged += (_, _) => ShowDetails();
         Closing += async (_, e) =>
@@ -91,7 +91,7 @@ public sealed partial class MainWindow : Window
             VerticalAlignment = VerticalAlignment.Center,
             ItemsSource = new[]{
             Menu(T("_Archivo","_File"),Item(T("Nuevo…","New…"),New,"Ctrl+N"),Item(T("Abrir…","Open…"),Open,"Ctrl+O"),
-                Item(T("Guardar","Save"),Save,"Ctrl+S"),Item(T("Preferencias…","Preferences…"),Preferences)),
+                Item(T("Guardar","Save"),Save,"Ctrl+S"),Item(T("Guardar como…","Save as…"),SaveAs),Item(T("Recientes…","Recent…"),()=>ChooseSaved(false)),Item(T("Recuperar…","Recover…"),()=>ChooseSaved(true)),Item(T("Cerrar proyecto","Close project"),CloseProject),Item(T("Preferencias…","Preferences…"),Preferences)),
             Menu(T("_Recursos","_Assets"),Item(T("Importar PNG…","Import PNG…"),()=>Import(false)),
                 Item(T("Importar carpeta…","Import folder…"),()=>Import(true)),Item(T("Importar SpriteLab…","Import SpriteLab…"),ImportSprite),
                 Item(T("Propiedades y filtros…","Properties and filters…"),Properties),Item(T("Verificar fuentes","Check sources"),Check),
@@ -162,7 +162,7 @@ public sealed partial class MainWindow : Window
         using var loading = new CancellationTokenSource(); previewLoad = loading;
         try
         {
-            var file = Path.Combine(Path.GetDirectoryName(path)!, a.Path);
+            var file = Path.Combine(session!.Workspace, a.Path);
             // Se verifica la fuente antes de que el decodificador visual reserve memoria.
             using var stream = await Task.Run(() => PreviewSource.Open(file, loading.Token), loading.Token);
             loading.Token.ThrowIfCancellationRequested();

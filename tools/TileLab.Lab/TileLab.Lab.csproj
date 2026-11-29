@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable></PropertyGroup>
+ <ItemGroup><ProjectReference Include="../../src/TileLab.Infrastructure/TileLab.Infrastructure.csproj"/>
+ <PackageReference Include="StbImageWriteSharp" Version="1.16.7"/></ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+# Aceptación de la persistencia
+
+1. Crear «Zona á» eligiendo carpeta y nombre, cambiar ambos y mirar la ruta prevista. Probar CON, caracteres prohibidos y extensión repetida. Esperar un único .tlproj.
+2. Importar PNG de otra carpeta, guardar, cerrar, retirar las fuentes y mover o renombrar el archivo. Abrir y verificar miniaturas, grupos, huellas y clips. Guardar como crea una copia portable.
+3. Abrir .tilelab.json mediante Archivo → Abrir; seleccionar destino y localizar cualquier PNG ausente en el selector. Comparar IDs, grupos, regiones, pivotes y tiempos con el original. Conservar el original y su carpeta hasta verificar la migración.
+4. Abrir desde recientes, arrastrar el proyecto y abrir por argumento con ruta entre comillas. Con cambios pendientes probar las tres respuestas. Para conflictos lanzar otra instancia con --new-instance, modificar y guardar en ambas.
+5. Cambiar una categoría y terminar el proceso después de que finalice el cambio. En Archivo → Recuperar elegir el borrador y guardarlo en una ruta nueva. Comprobar también una copia anterior tras dos guardados. Preferencias permite configurar la retención. Copias en %LOCALAPPDATA%/Farga Studios/TileLab/recovery/UUID, comunes a proyectos con el mismo UUID. Perder los datos locales elimina estas copias, el .tlproj puede abrirse independientemente.
+6. Opcional en Windows: ejecutar tools/Asociacion-TileLab.ps1 -Accion Registrar -Ejecutable RUTA, usar Abrir con → TileLab y elegir personalmente si se quiere como predeterminada. Hacer doble clic en una ruta Unicode con espacios. Retirar mediante -Accion Retirar. El registro solo usa OpenWithProgids del usuario y el identificador de desarrollo. El futuro instalador poseerá el registro definitivo.
