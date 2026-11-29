@@ -16,3 +16,5 @@ TileLab es la herramienta de Farga Studios para preparar recursos 2D dentro de D
 | Qué debe aprobar Manu | [Decisiones y riesgos](docs/DECISIONES.md) |
 
 `src/` contiene Core, Infrastructure y App. `tests/` contiene las pruebas de integración, dominio y escritorio. `tools/CodecBench` permite repetir la comparativa de códecs. El primer hito de aceptación para distribución pública corresponde a TL8. El editor de mapas empieza después de evaluar el informe del laboratorio.
+
+El formato nativo es .tlproj. Archivo → Abrir también migra proyectos TL1 a un archivo nuevo. [Formato](docs/FORMATO-TLPROJ.md) · [Aceptación](docs/ACEPTACION-TL1-1.md).

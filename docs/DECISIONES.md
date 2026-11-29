@@ -28,3 +28,5 @@ Comparar SkiaSharp y una alternativa administrada admisible con el mismo corpus 
 ### Aprobaciones pendientes
 
 La estructura y el orden atlas → medición → tilesets/mapas fueron aprobados al iniciar TL1. El catálogo acepta hasta 65 536 recursos, PNG de hasta 8192 píxeles por eje, 16 777 216 píxeles y 64 MiB comprimidos por archivo. El documento de proyecto admite 16 MiB. El códec elegido para TL1 es StbImageSharp. Antes de TL7 acordará tablet, escena representativa, presupuestos de memoria/carga y umbrales de aceptación. El logo y verde final requieren revisión visual. La publicación, el NuGet del runtime y la integración con SEALSWORN son decisiones posteriores independientes.
+
+ADR TL1.1: ZIP estándar, recursos por contenido, recuperación por UUID y sesión por proceso. Se adopta la activación de MarkdownLab mediante tubería restringida al usuario; --new-instance permite diagnóstico concurrente. [Medición](MEDICION-PERSISTENCIA.md).
