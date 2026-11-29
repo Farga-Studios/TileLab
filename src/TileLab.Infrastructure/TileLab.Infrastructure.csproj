@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TileLab.Core/TileLab.Core.csproj" />
+    <PackageReference Include="StbImageSharp" Version="2.30.16" />
+
+  </ItemGroup>
+</Project>

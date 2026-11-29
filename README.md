@@ -1,8 +1,10 @@
 # TileLab
 
+<img src="docs/brand/TileLab-512.png" alt="Icono oficial de TileLab" width="128" height="128">
+
 TileLab es la herramienta de Farga Studios para preparar recursos 2D dentro de DevelopmentSuite. La primera entrega funcional prevista es un generador de atlas PNG con regiones estables, salida genérica y lector MonoGame. El primer caso de validación será una carga representativa de SEALSWORN en Android. La decisión sobre integrarlo llegará después de medirla.
 
-**Estado a 29 de noviembre de 2026.** TL0 contiene el diseño para revisión. Aún no hay aplicación instalable, comandos de compilación ni paquetes. El repositorio local pertenece al proyecto TileLab. La organización prevista es Farga-Studios. [Licencia MIT](LICENSE).
+**TL1 · Catálogo de recursos.** Ejecuta `dotnet run --project src/TileLab.App -c Release` con .NET SDK 10 para crear un proyecto, importar PNG o carpetas y revisar dimensiones y huellas. La aplicación gratuita de Farga Studios usa Avalonia y conserva las fuentes originales. [Aceptación y pruebas](docs/ACEPTACION-TL1.md) · [Comparativa de códecs](docs/COMPARATIVA-CODECS.md) · [GitHub](https://github.com/Farga-Studios/TileLab). [Licencia MIT](LICENSE).
 
 | Para revisar | Documento |
 |---|---|
@@ -13,4 +15,4 @@ TileLab es la herramienta de Farga Studios para preparar recursos 2D dentro de D
 | Cómo se demuestra corrección y rendimiento | [Plan de pruebas](docs/PLAN-DE-PRUEBAS.md) |
 | Qué debe aprobar Manu | [Decisiones y riesgos](docs/DECISIONES.md) |
 
-La estructura inicial contiene este índice, la licencia y los seis documentos en `docs/`. La arquitectura identifica qué directorios de código abrir en cada fase. El primer hito de aceptación para distribución pública corresponde a TL8. El editor de mapas empieza después de evaluar el informe del laboratorio.
+`src/` contiene Core, Infrastructure y App. `tests/` contiene las pruebas de integración, dominio y escritorio. `tools/CodecBench` permite repetir la comparativa de códecs. El primer hito de aceptación para distribución pública corresponde a TL8. El editor de mapas empieza después de evaluar el informe del laboratorio.

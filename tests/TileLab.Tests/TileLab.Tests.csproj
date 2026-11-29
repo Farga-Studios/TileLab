@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><IsTestProject>true</IsTestProject><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless" Version="11.3.18" />
+    <ProjectReference Include="../../src/TileLab.App/TileLab.App.csproj" />
+    <ProjectReference Include="../../src/TileLab.Infrastructure/TileLab.Infrastructure.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+
+    <None Include="../../docs/FORMATOS.md" Link="FORMATOS.md" CopyToOutputDirectory="PreserveNewest" /><None Update="fixture.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
